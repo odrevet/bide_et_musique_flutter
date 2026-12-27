@@ -50,7 +50,7 @@ class AudioPlayerHandler extends BaseAudioHandler with SeekHandler {
     String url = await _getStreamUrl();
 
     if (_radioMode) {
-      _player.setAudioSource(AudioSource.uri(Uri.parse(url)));
+      await _player.setAudioSource(AudioSource.uri(Uri.parse(url)));
     } else if (url != _latestId) {
       url = _song!.streamLink;
       Map<String, String> headers = {'Host': host, 'Referer': _song!.link};
@@ -59,7 +59,9 @@ class AudioPlayerHandler extends BaseAudioHandler with SeekHandler {
         headers['Cookie'] = _sessionId!;
       }
 
-      _player.setAudioSource(AudioSource.uri(Uri.parse(url), headers: headers));
+      await _player.setAudioSource(
+        AudioSource.uri(Uri.parse(url), headers: headers),
+      );
     }
 
     _latestId = url;

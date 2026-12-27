@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="play_radio"
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/shortcut_play_radio"
+        android:shortcutLongLabel="@string/shortcut_play_radio">
+        <intent
+            android:action="fr.odrevet.bide_et_musique.PLAY_RADIO"
+            android:targetPackage="fr.odrevet.bide_et_musique"
+            android:targetClass="fr.odrevet.bide_et_musique.MainActivity" />
+    </shortcut>
+</shortcuts>
