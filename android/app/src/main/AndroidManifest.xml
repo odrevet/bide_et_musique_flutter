@@ -35,6 +35,12 @@
                 <action android:name="android.intent.action.MAIN"/>
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
+            <!-- Lets automation apps start radio mode with only an implicit
+                 intent action (no explicit activity class required). -->
+            <intent-filter>
+                <action android:name="fr.odrevet.bide_et_musique.PLAY_RADIO"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
         </activity>
 
         <service
